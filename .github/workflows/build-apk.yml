@@ -28,14 +28,13 @@ jobs:
           unzip -o Jarvis-Android-Project-Fixed.zip -d .
           ls -la
 
-      - name: Build APK
-        run: |
-          chmod +x Jarvis/gradlew
-          cd Jarvis
-          ./gradlew assembleDebug
-
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
-        with:
+      - - name: Setup Gradle
+  uses: gradle/actions/setup-gradle@v4
+  with:
+    gradle-version: '8.7'
+  name: Build APK
+ run: gradle -p Jarvis assembleDebug
+-name: Upload APK
+uses: actions/upload-artifact@v4 with:
           name: Jarvis-APK
           path: Jarvis/app/build/outputs/apk/debug/*.apk
